@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="home">
+<path id="home_2" d="M18 21.0003H15.8C15 21.0003 14.5 20.5002 14.5 19.7002V16.5003C14.5 15.1193 13.381 14.0003 12 14.0003C10.619 14.0003 9.5 15.1193 9.5 16.5003V19.7002C9.5 20.2002 9 21.0002 8 21.0002L6 21.0003C4 21.0003 3 20.0003 3 18.0003V11.6513C3 9.65327 3.52305 9.34632 4.43005 8.58633L10.394 3.58523C11.323 2.80623 12.6781 2.80623 13.6071 3.58523L19.571 8.58633C20.477 9.34632 21.001 9.65327 21.001 11.6513V18.0003C21 20.0003 20 21.0003 18 21.0003Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_0_85)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_85" cx="0" cy="0" r="1" gradientTransform="matrix(5.38094 7.6397 -7.6637 5.41434 11.7394 11.7797)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A536FF"/>
+<stop offset="1" stop-color="#8C00FF"/>
+</radialGradient>
+</defs>
+</svg>

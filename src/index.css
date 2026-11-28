@@ -1,0 +1,85 @@
+@import "./assets/fonts.css";
+@import "tailwindcss";
+
+/* DS Blink V2 tokens (Figma variables) */
+@theme {
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1a1a1a;            /* text/primary */
+  --color-ink-2: #727272;          /* text/secondary */
+  --color-ink-3: #a3a3a3;          /* text/tertiary */
+  --color-brand: #8c00ff;          /* brand/primary, text/brand */
+  --color-brand-soft: #f5eaff;     /* brand/primary-soft */
+  --color-brand-tint: rgba(140, 0, 255, 0.12);
+  --color-brand-on-dark: #c183ff;
+  --color-surface: #ffffff;
+  --color-subtle: #f2f2f7;         /* surface/subtle */
+  --color-inverse: #1a1a1a;
+  --color-overlay: rgba(13, 8, 20, 0.5);
+  --color-glass: rgba(255, 255, 255, 0.9);
+  --color-line: #dadada;           /* border/strong */
+  --color-line-soft: #ebebeb;      /* border/default */
+  --color-line-glass: rgba(255, 255, 255, 0.5);
+  --color-warn: #e59400;
+  --color-warn-bg: rgba(229, 148, 0, 0.11);
+  --color-warn-dark: #ffb020;
+  --color-warn-bg-dark: rgba(255, 176, 32, 0.2);
+  --color-info: #00c0e8;
+  --color-info-bg: rgba(0, 192, 232, 0.12);
+  --color-live: #ef227b;
+  --color-live-bg: rgba(239, 34, 123, 0.12);
+  --color-live-dark: #fd6fb2;
+  --color-live-bg-dark: rgba(253, 111, 178, 0.2);
+  --color-success: #258f40;
+  --color-ok: #2fb350;             /* status/success */
+  --color-success-2: #34c759;
+  --color-success-bg: rgba(52, 199, 89, 0.12);
+  --color-danger: #ff383c;
+  --color-danger-bg: rgba(255, 56, 60, 0.1);
+  --color-blue: #0088ff;
+  --color-blue-bg: rgba(0, 136, 255, 0.16);
+  --shadow-button: 0 6px 18px -8px rgba(100, 0, 183, 0.16);
+  --shadow-glow: 0 0 16px 0 rgba(140, 0, 255, 0.7);
+  --shadow-bar: 0 -2px 18px 0 rgba(140, 0, 255, 0.08);
+  --shadow-card: 0 4px 28px -6px rgba(41, 10, 92, 0.12);
+  --shadow-bevel: 0 4.5px 9px 0 rgba(140, 0, 255, 0.24), inset 0 -3.33px 6.7px 0 rgba(255, 255, 255, 0.65);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Safe-area tokens. Desktop preview keeps the Figma iOS bar (47px top / 30px home indicator);
+   on a real phone (.device on <html>) they follow the notch / Dynamic Island / home indicator. */
+:root { --sat: 47px; --sab: 30px; }
+html.device { --sat: max(env(safe-area-inset-top), 12px); --sab: max(env(safe-area-inset-bottom), 16px); }
+
+@layer base {
+  /* in @layer base so these !important rules beat Tailwind's !h-[..] utilities */
+  html.device .sb { height: var(--sat) !important; }
+  html.device .fsb { display: none !important; }
+  html, body, #root { height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #ffffff; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-stretch: 112.5%;            /* Mona Sans SemiExpanded */
+    letter-spacing: 0.01em;          /* DS: letterSpacing 1% */
+    line-height: normal;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit; }
+  button:disabled { cursor: default; }
+  input, textarea, select { font: inherit; letter-spacing: inherit; }
+  /* iOS Safari zooms into inputs under 16px: keep 16px on phones */
+  html.device input, html.device textarea, html.device select { font-size: max(16px, 1em); }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+/* Icon tinted through CSS mask (single-colour SVG from Figma) */
+@utility icon-mask {
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  background-color: currentColor;
+}

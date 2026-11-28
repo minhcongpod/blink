@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Blink Karaoke</title>
+<meta name="description" content="Blink – quản lý nhà hàng karaoke" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=no" />
+<!-- iOS Safari: chạy như app khi mở từ màn hình chính -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Blink" />
+<meta name="application-name" content="Blink" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<script>
+  // Mark phones / installed PWA before first paint so safe-area spacing is right from frame 1.
+  (function () {
+    var d = matchMedia("(max-width: 599px), (display-mode: standalone)").matches || navigator.standalone === true;
+    if (d) document.documentElement.classList.add("device");
+  })();
+</script>
+<style>
+  /* Paint the app background immediately (no white flash / blank screen while JS loads) */
+  html, body { margin: 0; height: 100%; background: #ffffff; }
+  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 70% at 50% 42%, #fff 0%, #fff2f7 45%, #ffd9e8 100%); }
+  #boot img { width: 72px; height: 72px; border-radius: 18px; }
+</style>
+</head>
+<body>
+<div id="root"><div id="boot"><img src="./icons/icon-192.png" alt="Blink" /></div></div>
+<noscript>Vui lòng bật JavaScript để dùng Blink.</noscript>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

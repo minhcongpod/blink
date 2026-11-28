@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="angle-up-small">
+<g id="angle-down">
+<use xlink:href="#stroke0_0_90" fill="#2FB350"/>
+<use xlink:href="#stroke0_0_90" fill="black" fill-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_90" d="M8.0002 5.5C8.14242 5.5 8.28465 5.55443 8.39298 5.66276L12.2817 9.55152C12.499 9.76874 12.499 10.1199 12.2817 10.3371C12.0645 10.5543 11.7134 10.5543 11.4962 10.3371L8.0002 6.8411L4.50421 10.3371C4.287 10.5543 3.93586 10.5543 3.71865 10.3371C3.50143 10.1199 3.50143 9.76874 3.71865 9.55152L7.60742 5.66276C7.71575 5.55443 7.85798 5.5 8.0002 5.5Z"/>
+</defs>
+</svg>

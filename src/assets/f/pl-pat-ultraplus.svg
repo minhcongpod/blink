@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="206.437" height="206.438" viewBox="0 0 206.437 206.438" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pattern / Blink logo" opacity="0.55" filter="url(#filter0_f_0_108)">
+<path d="M180.693 78.5214C171.026 69.7203 159.066 63.4195 145.612 60.8192C138.935 27.3149 110.033 2.71179 75.6497 2.0117C36.8814 1.31161 2.89695 32.1155 2 71.4205V163.632C2 186.035 22.2312 204.438 44.2564 204.438H133.553C151.392 204.438 167.537 197.137 180.194 185.935C212.385 157.231 212.485 107.525 180.693 78.5214ZM134.151 175.234L43.8577 175.434C37.0808 175.434 30.7024 168.733 30.7024 162.032L30.9018 72.3207C30.9018 49.1177 51.6313 30.8154 74.4537 30.9154C93.5887 31.0154 109.834 43.517 115.813 61.3193C83.2239 69.0202 60.2022 97.4239 59.4049 130.328C59.2056 139.029 64.7866 146.13 73.1582 146.63C81.8287 147.03 88.4063 140.229 88.4063 131.428C88.506 108.725 106.844 89.7229 129.566 88.5227C152.489 87.3226 172.72 104.325 175.211 127.628C177.802 152.031 158.867 174.634 134.151 175.234Z" fill="url(#paint0_linear_0_108)" fill-opacity="0.6"/>
+</g>
+<defs>
+<filter id="filter0_f_0_108" x="0" y="-2.08668e-09" width="206.437" height="206.438" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1" result="effect1_foregroundBlur_0_108"/>
+</filter>
+<linearGradient id="paint0_linear_0_108" x1="2" y1="103.219" x2="204.438" y2="103.219" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDD282" stop-opacity="0"/>
+<stop offset="0.433151" stop-color="#FDD282"/>
+<stop offset="1" stop-color="#E18700"/>
+</linearGradient>
+</defs>
+</svg>
