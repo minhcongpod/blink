@@ -26,7 +26,7 @@ function RoomRow({ room, right, onClick, selected }) {
       <Img name={room.img} className="h-[68px] w-[100px] shrink-0 rounded-[14px] object-cover" />
       <div className="flex min-w-px flex-1 flex-col items-start">
         <p className="text-[12px] font-medium">{room.name}</p>
-        <p className="text-[18px] font-semibold text-brand">{room.price}K/giờ</p>
+        <p className="text-[16px] font-semibold text-brand">{room.price}K/giờ</p>
         <p className="text-[12px] text-ink-2">{room.guests} người</p>
       </div>
       {right}
@@ -84,7 +84,7 @@ export default function ChangeRoom({ orderId }) {
         <div className="flex w-full items-end justify-between gap-[12px]">
           <div className="flex flex-col items-start">
             <p className="text-[12px] text-ink-2">Chênh lệch</p>
-            <p className="text-[18px] font-semibold text-brand">{diff < 0 ? "-" : ""}{Math.abs(diff)}K/giờ</p>
+            <p className="text-[16px] font-semibold text-brand">{diff < 0 ? "-" : ""}{Math.abs(diff)}K/giờ</p>
           </div>
           <Button className="w-[195px] !rounded-full" disabled={!sel} onClick={() => openSheet("confirm-change", { orderId, toRoomId: sel })}>Chuyển phòng</Button>
         </div>

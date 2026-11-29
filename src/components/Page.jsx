@@ -1,16 +1,32 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import StatusBar from "./StatusBar";
 import { CircleBtn } from "./BottomSheet";
 import { Img } from "./Icon";
 import { Spinner } from "./Button";
 import { useNav } from "../lib/nav";
 
+/** True while the nearest scroll container is at its top — sticky headers go transparent then, so the first card's shadow isn't clipped. */
+export function useAtTop() {
+  const ref = useRef(null);
+  const [top, setTop] = useState(true);
+  useEffect(() => {
+    const sc = ref.current?.closest("[data-vscroll]");
+    if (!sc) return;
+    const on = () => setTop(sc.scrollTop <= 1);
+    on();
+    sc.addEventListener("scroll", on, { passive: true });
+    return () => sc.removeEventListener("scroll", on);
+  }, []);
+  return [ref, top];
+}
+
 /** Sub-page header (status 44 + 56 title row): back 36 · centered 16 SemiBold title · right slot. */
 export function PageHeader({ title, right, onBack, className = "bg-surface", titleClass = "text-[16px]", children }) {
   const { pop } = useNav();
+  const [ref, top] = useAtTop();
   return (
-    <div className={`sticky top-0 z-20 w-full shrink-0 ${className}`}>
+    <div ref={ref} className={`sticky top-0 z-20 w-full shrink-0 transition-colors duration-200 ${top ? "!bg-transparent" : ""} ${className}`}>
       <StatusBar className="!h-[44px]" />
       <div className="relative flex h-[56px] w-full items-center justify-between px-[16px] pb-[12px] pt-[8px]">
         <CircleBtn icon="arrow-left" className="bg-transparent" label="Quay lại" onClick={onBack || (() => pop())} />

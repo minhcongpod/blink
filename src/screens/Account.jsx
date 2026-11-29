@@ -5,7 +5,7 @@ import { CircleBtn, SheetHeader } from "../components/BottomSheet";
 import { Icon, Img } from "../components/Icon";
 import { Spinner } from "../components/Button";
 import { useNav } from "../lib/nav";
-import { Switch } from "../components/Page";
+import { Switch, useAtTop } from "../components/Page";
 
 /* ---------- tiny shared store (profile, branch, login methods) ---------- */
 let state = {
@@ -207,12 +207,13 @@ export function AccountInfo() {
     setSaving(true);
     setTimeout(() => { setState(() => ({ profile: { ...f, name: f.name.trim() } })); setSaving(false); nav.pop(); nav.showToast("Đã cập nhật thông tin tài khoản"); }, 700);
   };
+  const [hdr, atTop] = useAtTop();
   const Err = ({ k }) => (
     <AnimatePresence>{err[k] && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="-mt-[6px] w-full text-right text-[12px] font-medium text-danger">{err[k]}</motion.p>}</AnimatePresence>
   );
   return (
     <div className="flex min-h-full w-full flex-col bg-surface pb-[40px]">
-      <div className="sticky top-0 z-20 w-full bg-surface">
+      <div ref={hdr} className={`sticky top-0 z-20 w-full transition-colors duration-200 ${atTop ? "bg-transparent" : "bg-surface"}`}>
         <StatusBar className="!h-[44px]" />
         <div className="relative flex h-[56px] w-full items-center justify-between px-[16px] pb-[12px] pt-[8px]">
           <CircleBtn icon="arrow-left" className="bg-transparent" label="Quay lại" onClick={() => nav.pop()} />

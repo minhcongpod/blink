@@ -1,3 +1,4 @@
+import { useAtTop } from "../components/Page";
 import { AnimatePresence, motion } from "framer-motion";
 import { Fragment, useState } from "react";
 import StatusBar from "../components/StatusBar";
@@ -24,8 +25,9 @@ const HERO = {
 /** Detail header (iPhone 17 status bar 62 + 52 title row). */
 export function DetailHeader({ title, right, onBack, className = "bg-surface" }) {
   const { pop } = useNav();
+  const [ref, top] = useAtTop();
   return (
-    <div className={`sticky top-0 z-20 w-full shrink-0 ${className}`}>
+    <div ref={ref} className={`sticky top-0 z-20 w-full shrink-0 transition-colors duration-200 ${top ? "!bg-transparent" : ""} ${className}`}>
       <StatusBar className="!h-[62px]" />
       <div className="flex h-[52px] w-full items-center gap-[16px] overflow-clip px-[16px] pb-[12px] pt-[8px]">
         <CircleBtn icon="arrow-left" size={40} label="Quay lại" onClick={onBack || (() => pop())} />
