@@ -360,8 +360,8 @@ export function CreateBranch({ mode }) {
       return setTimeout(() => {
         setBusy(false);
         const fl = getRegFloors().floors;
-        setAuth({ restaurant: { name: d.name.trim(), addr: d.addr.trim(), phone: d.phone.trim(), plan: d.plan, yearly: d.yearly, floors: fl.length, rooms: fl.reduce((a, f) => a + f.rooms.length, 0) } });
-        nav.openSheet("reg-success");
+        setAuth({ restaurant: { name: d.name.trim(), addr: d.addr.trim(), phone: d.phone.trim(), plan: d.plan, yearly: d.yearly, cover: !!d.cover, logo: !!d.logo, open: d.open, floors: fl.length, rooms: fl.reduce((a, f) => a + f.rooms.length, 0) } });
+        nav.push("reg-welcome");
       }, 700);
     }
     setTimeout(() => {

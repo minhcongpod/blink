@@ -70,7 +70,7 @@ export const [useStaff, setStaff, getStaff] = createStore({
 });
 
 export const STATUS = {
-  active: { label: "ĐANG LÀM", short: "Đang làm", cls: "bg-[rgba(93,204,121,0.12)] text-success", h: "h-[16px]" },
+  active: { label: "Đang làm", short: "Đang làm", cls: "bg-[rgba(93,204,121,0.12)] text-success", h: "h-[20px]" },
   paused: { label: "Tạm dừng", short: "Tạm dừng", cls: "bg-[rgba(255,176,32,0.18)] text-[#ff8d28]", h: "h-[20px]" },
   ended: { label: "Kết thúc", short: "Kết thúc", cls: "bg-subtle text-ink-2", h: "h-[20px]" },
 };

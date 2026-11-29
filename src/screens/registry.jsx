@@ -12,7 +12,9 @@ import { CtvInviteSheet, CtvList } from "./Ctv";
 import { ContactEdit, ContactList } from "./Contacts";
 import { PartnerDetail, PartnerList, PartnerRequestSheet, PartnerStatusSheet } from "./Partners";
 import { Forgot, LoginPassword, Otp, Register } from "./onboard/Auth";
-import { GenderSheet, KycCamera, NewAccount, RegSuccess } from "./onboard/NewUser";
+import { GenderSheet, KycCamera, NewAccount, RegSuccess, RegWelcome } from "./onboard/NewUser";
+import { StoreInfo } from "./StoreInfo";
+import { Notifications } from "./Notifications";
 import FloorsRooms, { PickFloor, RoomEditor } from "./FloorsRooms";
 
 const RegisterRestaurant = () => <CreateBranch mode="register" />;
@@ -20,6 +22,8 @@ const RegisterRestaurant = () => <CreateBranch mode="register" />;
 export const TABS = { business: Business, account: Account };
 export const SCREENS = {
   "account-info": AccountInfo,
+  "store-info": StoreInfo,
+  notifications: Notifications,
   "store-setup": StoreSetup,
   "booking-config": BookingConfig,
   labels: Labels,
@@ -58,6 +62,7 @@ export const SCREENS = {
   "nu-account": NewAccount,
   "nu-register": RegisterRestaurant,
   "kyc-camera": KycCamera,
+  "reg-welcome": RegWelcome,
   "partner-detail": PartnerDetail,
 };
 export const SHEETS = {

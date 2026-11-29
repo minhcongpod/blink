@@ -20,7 +20,10 @@ const setState = (fn) => { state = { ...state, ...fn(state) }; subs.forEach((f) 
 const useAcc = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state);
 
 import { useBranches, setBranches } from "../lib/branches";
+import { BellBadge } from "./Notifications";
+import { useStore } from "./StoreInfo";
 
+const fmtPhone = (p) => p.replace(/\D/g, "").replace(/^(\d{4})(\d{3})(\d+)$/, "$1 $2 $3");
 const fmtDob = (iso) => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
 const CARD = "rounded-[27px] bg-surface shadow-[0px_4px_28px_-6px_rgba(41,10,92,0.12)]";
 
@@ -62,8 +65,10 @@ export default function Account() {
   const nav = useNav();
   const acc = useAcc();
   const br = useBranches();
-  const branch = br.list.find((b) => b.id === br.current) || br.list[0];
-  const ROUTES = { "Thiết lập quán": "store-setup", "Quản lý chi nhánh": "branch-list", "Nhân sự": "staff", "Thu ngân": "cashier", "Gói dịch vụ": "plan", "Cộng tác viên": "ctv", "Hợp tác đối tác": "partners", "Danh bạ khách hàng": "contacts" };
+  const store = useStore();
+  const b0 = br.list.find((b) => b.id === br.current) || br.list[0];
+  const branch = b0.id === "b1" ? { ...b0, name: store.name, addr: store.addr } : b0;
+  const ROUTES = { "Thông báo": "notifications", "Thông tin quán": "store-info", "Cập nhật thông tin quán": "store-info", "Thiết lập quán": "store-setup", "Quản lý chi nhánh": "branch-list", "Nhân sự": "staff", "Thu ngân": "cashier", "Gói dịch vụ": "plan", "Cộng tác viên": "ctv", "Hợp tác đối tác": "partners", "Danh bạ khách hàng": "contacts" };
   const later = (title) => (ROUTES[title] ? nav.push(ROUTES[title]) : nav.push("phase2", { title }));
   const OPS = [
     ["op-setup", "Thiết lập quán"], ["op-staff", "Nhân sự"],
@@ -79,8 +84,9 @@ export default function Account() {
       <StatusBar className="!h-[44px]" />
       <div className="flex h-[52px] w-full items-center justify-between px-[16px] py-[4px]">
         <p className="whitespace-nowrap text-[26px] font-semibold">Tài khoản</p>
-        <motion.button whileTap={{ scale: 0.9 }} aria-label="Thông báo" onClick={() => later("Thông báo")} className="flex size-[32px] items-center justify-center rounded-full bg-surface p-[8px]">
+        <motion.button whileTap={{ scale: 0.9 }} aria-label="Thông báo" onClick={() => later("Thông báo")} className="relative flex size-[32px] items-center justify-center rounded-full bg-surface p-[8px]">
           <Img name="acc2-bell" className="size-[20px]" />
+          <BellBadge />
         </motion.button>
       </div>
 
@@ -96,7 +102,7 @@ export default function Account() {
               <span className="truncate text-[14px] font-semibold">{acc.profile.name || "Minh Coong"}</span>
               <span className="flex h-[20px] shrink-0 items-center rounded-full bg-brand-soft px-[12px] text-[12px] font-medium text-brand">Chủ quán</span>
             </span>
-            <span className="text-[12px] text-ink-2">{acc.profile.phone.slice(0, 10)}</span>
+            <span className="text-[12px] text-ink-2">{fmtPhone(acc.profile.phone)}</span>
           </span>
           <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full"><Img name="acc2-edit" className="size-[20px]" /></span>
         </motion.button>
@@ -120,7 +126,7 @@ export default function Account() {
                   </span>
                 </span>
                 <span className="flex w-full items-center gap-[6px] whitespace-nowrap text-[12px]">
-                  <span className="min-w-px flex-1 truncate text-white opacity-80">123 Nguyễn Thị Minh Khai, Quận 1, Thành phố Hồ Chí Minh</span>
+                  <span className="min-w-px flex-1 truncate text-white opacity-80">{branch.addr}</span>
                   <span className={`shrink-0 font-semibold ${branch.status === "Hoạt động" ? "text-[#4ade80]" : branch.tone}`}>• {branch.status}</span>
                 </span>
               </span>
@@ -228,7 +234,7 @@ export function AccountInfo() {
 
         <div className={`flex w-full flex-col gap-[12px] overflow-clip p-[16px] ${CARD}`}>
           <p className="text-[16px] font-semibold">Hồ sơ Công việc</p>
-          <Row label="Số điện thoại"><span className="flex min-w-px flex-1 justify-end text-[14px] font-medium text-ink-2">{f.phone}</span></Row>
+          <Row label="Số điện thoại"><span className="flex min-w-px flex-1 justify-end text-[14px] font-medium text-ink-2">{fmtPhone(f.phone)}</span></Row>
           <Row label="Họ và tên"><input value={f.name} onChange={(e) => set("name")(e.target.value)} placeholder="Nhập họ và tên" className={inputCls} /></Row>
           <Err k="name" />
           <Row label="Giới tính" onClick={() => set("gender")(f.gender === "Nam" ? "Nữ" : f.gender === "Nữ" ? "Khác" : "Nam")}>
@@ -250,7 +256,10 @@ export function AccountInfo() {
         <div className={`flex w-full flex-col justify-center gap-[12px] overflow-clip p-[16px] ${CARD}`}>
           <p className="text-[16px] font-semibold">Hồ sơ danh tính</p>
           <button onClick={() => nav.push("phase2", { title: "Căn cước công dân" })} className="flex w-full items-center gap-[8px] text-left active:opacity-60">
-            <span className="min-w-px flex-1 text-[14px]">Căn cước công dân</span>
+            <span className="flex min-w-px flex-1 items-center gap-[8px]">
+              <span className="whitespace-nowrap text-[14px]">Căn cước công dân</span>
+              <span className="flex h-[20px] shrink-0 items-center rounded-full bg-[rgba(93,204,121,0.12)] px-[12px] text-[12px] font-semibold text-[#258f40]">Đã xác thực</span>
+            </span>
             <Img name="angle-right-small" className="size-[20px]" />
           </button>
         </div>

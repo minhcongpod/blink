@@ -46,7 +46,7 @@ export default function DemoPanel() {
       ["Chụp chân dung", () => guest(() => nav.push("kyc-camera", { kind: "portrait" }))],
       ["Chụp CCCD", () => guest(() => nav.push("kyc-camera", { kind: "id" }))],
       ["Đăng ký nhà hàng", () => guest(() => { setRegFloors({ floors: REG_SEED }); nav.push("nu-register"); })],
-      ["Đăng ký thành công", () => guest(() => nav.openSheet("reg-success"))],
+      ["Đăng ký thành công", () => guest(() => nav.push("reg-welcome"))],
     ]],
     ["Trang chủ", [
       ["Home", () => go(() => nav.setTab("home"))],

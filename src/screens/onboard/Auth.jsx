@@ -11,6 +11,7 @@ export function AuthLayout({ children, footer }) {
   return (
     <div className="relative flex min-h-full w-full flex-col">
       <Img name="auth-bg" className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full" />
+      <Img name="blink-logo" alt="Blink" className="au-logo pointer-events-none absolute left-[16px] h-[28px] w-[120.96px]" />
       <div className="relative flex w-full flex-1 flex-col pt-[220px]">
         <div className="flex w-full flex-1 flex-col p-[24px]">{children}</div>
         {footer && <div className="flex w-full items-center border-t border-subtle px-[24px] pb-[50px] pt-[24px] text-[14px] leading-[20px]">{footer}</div>}
@@ -122,11 +123,14 @@ export function Splash({ onDone }) {
   const moving = stage === "move";
   const box = useRef(null);
   const [W, H] = useBox(box);
-  const k = W / 390; // auth-bg scales with width, so does the logo baked into it
+  const probe = useRef(null);
+  const [logoTop, setLogoTop] = useState(73.5);
+  useEffect(() => { if (probe.current) setLogoTop(probe.current.offsetTop); }, [W, H]);
   const center = { left: (W - 180) / 2, top: H / 2 - 20.8, width: 180 };
-  const target = { left: 24 * k, top: 94 * k, width: 138.5 * k };
+  const target = { left: 16, top: logoTop, width: 120.96 }; // = logo in AuthLayout (.au-logo)
   return (
     <motion.div ref={box} className="absolute inset-0 z-[90] overflow-hidden" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
+      <span ref={probe} className="au-logo pointer-events-none absolute size-0" aria-hidden />
       <motion.div className="absolute inset-0" animate={{ opacity: moving ? 0 : 1 }} transition={{ duration: 0.3, delay: moving ? 0.35 : 0, ease: "easeOut" }}
         style={{ background: "radial-gradient(120% 70% at 50% 42%, #ffffff 0%, #fff2f7 45%, #ffd9e8 100%)" }} />
       <motion.div className="absolute origin-top-left"

@@ -51,6 +51,11 @@
 html.device { --sat: max(env(safe-area-inset-top), 12px); --sab: max(env(safe-area-inset-bottom), 16px); }
 
 @layer base {
+  /* new-user home greeting: keep it at the Figma offset from the top so the hero girl is visible */
+  .au-logo { top: 73.5px; }
+  .device .au-logo { top: calc(var(--sat) + 12px); }
+  .nh-greet { padding-top: 46px; }
+  .device .nh-greet { padding-top: max(46px, calc(108px - var(--sat))); }
   /* in @layer base so these !important rules beat Tailwind's !h-[..] utilities */
   html.device .sb { height: var(--sat) !important; }
   html.device .fsb { display: none !important; }

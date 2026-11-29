@@ -98,7 +98,7 @@ export function NewHome() {
             <Img name="nh-bell" className="size-[22px]" />
           </motion.button>
         </div>
-        <div className="flex w-full flex-col gap-[16px] px-[16px] pb-[24px] pt-[32px]">
+        <div className="flex w-full flex-col gap-[16px] nh-greet px-[16px] pb-[24px]">
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col whitespace-nowrap font-semibold">
             <p className="text-[18px]">Xin chào,</p>
             <p className="text-[26px] text-live">{name}</p>
@@ -374,5 +374,71 @@ export function RegSuccess({ onClose }) {
       </div>
       <motion.button whileTap={{ scale: 0.98 }} onClick={go} className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-brand px-[16px] text-[16px] font-semibold text-white">Tới trang quản lý</motion.button>
     </>
+  );
+}
+
+/* ---------- Trang chúc mừng đăng ký (Figma 3054:5782 · light) ---------- */
+const PLAN_NAME = { basic: "Basic", pro: "Pro", max: "Pro Max", ultra: "Pro Ultra", ultraplus: "Pro Ultra +" };
+const RINGS = [[385.92, 0.1], [295.12, 0.16], [208.85, 0.24]];
+const SPARKS = [[56.5, 139.2, 6.8, 0, 26, 1], [336.9, 194.9, 4.5, 0, 18, -1], [318.2, 391.8, 7.9, 0, 22, 1], [79.8, 364.4, 8.3, 0, 16, -1], [197.8, 71.7, 3.4, 0, 30, 1]];
+export function RegWelcome() {
+  const nav = useNav();
+  const { restaurant: r } = useAuth();
+  const R = r || { name: "Nhà hàng Blink Sài Gòn", plan: "basic", logo: false, open: [11, 0], floors: 1 };
+  const pad = (n) => String(n).padStart(2, "0");
+  const go = () => { setAuth({ phase: "app" }); nav.reset(); nav.setTab("home"); setTimeout(() => nav.showToast("Chào mừng bạn đến trang quản lý"), 500); };
+  const C = 272; // tâm vòng tròn (y) theo Figma
+  const stats = [[PLAN_NAME[R.plan] || "Basic", "Gói dịch vụ"], [`${R.floors ?? 1} tầng`, "Đã tạo"], [R.open ? `${pad(R.open[0])}:${pad(R.open[1])}` : "--:--", "Mở cửa"]];
+  const up = (d) => ({ initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { type: "spring", stiffness: 260, damping: 22, delay: d } });
+  return (
+    <div className="relative flex min-h-full w-full flex-col overflow-hidden" style={{ backgroundImage: "linear-gradient(180deg, #f5eaff 0%, #ffffff 55%)" }}>
+      {/* hero: vòng tròn đồng tâm + đốm sáng + logo nảy */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[480px]">
+        <div className="absolute left-1/2 top-0 h-full w-[390px] -translate-x-1/2">
+          {RINGS.map(([d, o], i) => (
+            <motion.span key={d} className="absolute rounded-full border border-brand" style={{ width: d, height: d, left: 195 - d / 2, top: C - d / 2, opacity: o }}
+              initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 140, damping: 11, delay: 0.25 + (RINGS.length - 1 - i) * 0.12 }} />
+          ))}
+          {SPARKS.map(([x, y, s, , dur, dir], i) => {
+            // mỗi chấm bám theo vòng tròn gần nhất và xoay quanh tâm
+            const ang = Math.atan2(y - C, x - 195);
+            const dist = Math.hypot(x - 195, y - C);
+            const R0 = RINGS.map(([d]) => d / 2).reduce((m, r) => (Math.abs(r - dist) < Math.abs(m - dist) ? r : m));
+            return (
+              <motion.span key={i} className="absolute size-0" style={{ left: 195, top: C }}
+                initial={{ opacity: 0, rotate: (ang * 180) / Math.PI }} animate={{ opacity: 1, rotate: (ang * 180) / Math.PI + 360 * dir }}
+                transition={{ opacity: { delay: 0.9 + i * 0.08, duration: 0.4 }, rotate: { duration: dur, repeat: Infinity, ease: "linear" } }}>
+                <span className="absolute rounded-full bg-[#b26bff] shadow-[0_0_8px_rgba(140,0,255,0.55)]" style={{ width: s, height: s, left: R0 - s / 2, top: -s / 2 }} />
+              </motion.span>
+            );
+          })}
+          <motion.div className="absolute overflow-hidden rounded-full border-4 border-white shadow-[0_12px_36px_rgba(240,33,122,0.35)]" style={{ width: 127.13, height: 127.13, left: 195 - 63.56, top: C - 63.56 }}
+            initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 10, delay: 0.1 }}>
+            {R.logo ? <Img name="br-logo-ph" className="size-full object-cover" /> : <Img name="rw-icon" className="size-full object-cover" />}
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="sb relative h-[44px] w-full shrink-0" />
+      <div className="relative min-h-[300px] flex-1" />
+      <div className="relative flex w-full flex-col items-center gap-[20px] px-[16px] pb-[calc(var(--sab)+4px)]">
+        <motion.div {...up(0.35)} className="flex items-center overflow-clip rounded-full bg-brand-soft px-[12px] py-[6px]">
+          <span className="whitespace-nowrap text-[14px] font-semibold text-brand">ĐĂNG KÝ THÀNH CÔNG</span>
+        </motion.div>
+        <motion.div {...up(0.45)} className="flex w-full flex-col gap-[8px] text-center">
+          <p className="text-[22px] font-semibold">Chúc mừng quán của bạn<br />đã sẵn sàng đón khách</p>
+          <p className="text-[14px] text-ink-2">{R.name} đã có mặt trên Blink. Khách hàng có thể tìm và đặt phòng ngay bây giờ.</p>
+        </motion.div>
+        <div className="flex w-full items-start gap-[12px] whitespace-nowrap text-center">
+          {stats.map(([v, k], i) => (
+            <motion.div key={k} {...up(0.55 + i * 0.07)} className="flex min-w-px flex-1 flex-col items-center gap-[4px] overflow-clip rounded-[18px] bg-surface p-[12px] shadow-card">
+              <p className="text-[16px] font-semibold">{v}</p>
+              <p className="text-[12px] font-medium text-ink-2">{k}</p>
+            </motion.div>
+          ))}
+        </div>
+        <motion.button {...up(0.8)} whileTap={{ scale: 0.97 }} onClick={go} className="flex h-[52px] w-full items-center justify-center rounded-full bg-brand px-[16px] text-[16px] font-semibold text-white">Vào trang quản lý</motion.button>
+      </div>
+    </div>
   );
 }

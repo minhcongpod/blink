@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { BellBadge } from "./Notifications";
 import { useMemo, useState } from "react";
 import StatusBar from "../components/StatusBar";
 import { Icon, Img } from "../components/Icon";
@@ -21,7 +22,7 @@ const REVENUE = {
 export function HomeHeader({ onStore }) {
   const { push, openSheet } = useNav();
   return (
-    <div className="relative flex w-full flex-col items-start">
+    <div className="relative flex w-full flex-col items-start pb-[16px]">
       <div className="absolute left-0 top-0 h-[297.6px] w-full overflow-hidden">
         <Img name="home-hero" className="absolute left-[-28.46%] top-[-0.35%] h-full w-[128.24%]" />
       </div>
@@ -43,6 +44,7 @@ export function HomeHeader({ onStore }) {
           </button>
           <motion.button whileTap={{ scale: 0.88 }} onClick={() => push("notifications")} aria-label="Thông báo" className="relative flex size-[32px] shrink-0 items-center justify-center rounded-full bg-white p-[8px]">
             <Img name="bell" className="size-[20px]" />
+            <BellBadge />
           </motion.button>
         </div>
       </div>
